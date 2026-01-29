@@ -1,0 +1,24 @@
+name: GCP Deployment
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v1
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      # Example: deploy to Google Cloud Storage
+      - name: Upload files to GCS
+        run: |
+          gsutil cp -r ./myfiles gs://your-bucket-name
