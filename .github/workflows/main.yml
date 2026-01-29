@@ -1,5 +1,6 @@
-name: GCP Deployment
+name: SHEDIAMOND GCP Deployment
 
+# Trigger workflow on push to main branch
 on:
   push:
     branches:
@@ -10,15 +11,29 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repo
+      # Step 1: Checkout the code
+      - name: Checkout repository
         uses: actions/checkout@v3
 
+      # Step 2: Authenticate to Google Cloud using your service account secret
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v1
         with:
           credentials_json: ${{ secrets.GCP_SA_KEY }}
 
-      # Example: deploy to Google Cloud Storage
-      - name: Upload files to GCS
+      # Step 3: Set GCP project (replace with your project ID)
+      - name: Set Google Cloud Project
+        run: gcloud config set project shediamond-project
+
+      # Step 4: Optional - Install dependencies or build
+      - name: Install dependencies
         run: |
-          gsutil cp -r ./myfiles gs://your-bucket-name
+          echo "Add your build or setup commands here"
+          # For example, npm install, pip install, etc.
+
+      # Step 5: Example: Deploy files to Google Cloud Storage
+      - name: Deploy to GCS
+        run: |
+          echo "Replace with your deployment commands"
+          # Example: Upload project folder to a GCS bucket
+          # gsutil cp -r ./ gs://your-bucket-name/
